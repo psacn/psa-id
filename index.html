@@ -473,13 +473,14 @@
   .card-dates strong:last-child { margin-bottom: 0; }
 
   .card-back-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 2.3mm 3mm 2.3mm; }
-  .card-rows { display: flex; flex-direction: column; gap: 1.2mm; }
+  .card-rows { flex-shrink: 0; display: flex; flex-direction: column; gap: 1.2mm; }
   .card-row { display: flex; flex-direction: column; }
   .card-row.is-first-of-group { margin-top: 1.4mm; padding-top: 1.6mm; border-top: 0.2mm solid #9fb1ca; }
   .card-label { font-size: 1.5mm; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #0f2747; }
   .card-value { min-height: 2.6mm; font-size: 2.1mm; font-weight: 400; line-height: 1.16; text-transform: uppercase; overflow-wrap: anywhere; }
-  .card-signatory { margin-top: auto; flex-shrink: 0; text-align: center; }
-  .card-signatory-ink { display: block; position: relative; max-width: 24mm; max-height: 8mm; margin: 0 auto -1.3mm; }
+  .card-signatory { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; margin-top: auto; text-align: center; }
+  .card-signatory > * { flex-shrink: 0; }
+  .card-signatory > .card-signatory-ink { display: block; position: relative; flex: 0 1 auto; min-height: 6mm; max-width: 38mm; max-height: 15mm; margin: 0.6mm 0 -2mm; }
   .card-signatory-name { display: inline-block; padding-bottom: 0.25mm; border-bottom: 0.2mm solid #000000; font-size: 2.4mm; font-weight: 800; line-height: 1.15; }
   .card-signatory-title { margin-top: 0.5mm; font-size: 1.9mm; }
   .card-office-lines { margin-top: 1.1mm; font-size: 1.5mm; line-height: 1.25; }
@@ -535,7 +536,7 @@
     }
 
     window.IdApi = { call: callApi };
-    window.__partVersion = "0d449a5a7a19";
+    window.__partVersion = "1345b497ef7a";
     window.google = { script: { run: makeRunner() } };
   })();
 </script>
@@ -1311,7 +1312,7 @@
   }
 
   function renderCardBack(person, images) {
-    const card = App.config.card;
+    const card = Object.assign({}, App.config.card, person.signedCard);
     const signatureSrc = (images && images.signatureSrc) || '';
     return `
       <div class="id-card">

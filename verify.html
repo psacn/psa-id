@@ -190,11 +190,6 @@
     .person-number { margin-top: 6px; font-family: var(--font-data); font-size: 16px; font-weight: 600; color: var(--control); }
 
     .person + .privacy-note { border-top: none; }
-    .facts { padding: 4px 20px; }
-    .fact { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-    .fact:last-child { border-bottom: none; }
-    .fact-label { color: var(--text-muted); }
-    .fact-value { font-weight: 600; overflow-wrap: anywhere; }
 
     @media (max-width: 359px) {
       .verdict-word { font-size: 38px; }
@@ -247,7 +242,7 @@
     }
 
     window.IdApi = { call: callApi };
-    window.__partVersion = "0d449a5a7a19";
+    window.__partVersion = "1345b497ef7a";
     window.google = { script: { run: makeRunner() } };
   })();
 </script>
@@ -334,10 +329,6 @@
       content.innerHTML = `${iconHtml('circle-x')}${escapeHtml(message)}`;
     }
 
-    function renderFact(label, value) {
-      return `<div class="fact"><span class="fact-label">${escapeHtml(label)}</span><span class="fact-value">${escapeHtml(value || '-')}</span></div>`;
-    }
-
     function renderVerdictMark(status) {
       if (status === 'VALID') {
         return '<span class="t-success-check" data-state="in" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-17"/></svg></span>';
@@ -364,7 +355,6 @@
             <div class="person-number">${escapeHtml(record.idNumber)}</div>
           </div>
         </div>
-        ${record.status === 'VALID' ? `<div class="facts">${renderFact('Valid until', record.validUntil)}</div>` : ''}
         <p class="privacy-note">${iconHtml('shield-check')}<span><strong>Data privacy notice.</strong> These details are shown only to verify this ID. They may not be copied, shared, or used for any other purpose, under the Data Privacy Act of 2012 (Republic Act No. 10173). <a href="privacy.html">Privacy notice</a></span></p>`;
     }
 
