@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com data:; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/ data: blob:; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>ID Generator</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Atkinson+Hyperlegible+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --ink: #0f2747;
+    --ink-raised: #1b3a66;
+    --on-ink-soft: #dbe4f0;
+    --paper: #e8eef6;
+    --paper-line: #dae3ef;
+    --strip-light: #b4c4da;
+    --surface: #ffffff;
+    --surface-tint: #f3f6fa;
+    --surface-sunken: #dae3ef;
+    --text: #0b1c33;
+    --text-muted: #44566f;
+    --line: #dae3ef;
+    --line-strong: #9fb1ca;
+    --accent-soft: #e8eef6;
+    --control: #ce1126;
+    --gold: #fcd116;
+    --warn: #584908;
+    --warn-soft: #fef4c5;
+    --danger: #ce1126;
+    --danger-hover: #a50e1e;
+    --danger-soft: #fae7e9;
+
+    --font-ui: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-data: 'Atkinson Hyperlegible Mono', ui-monospace, Consolas, monospace;
+
+    --radius-control: 3px;
+    --radius-surface: 3px;
+    --paper-hatch: repeating-linear-gradient(115deg, var(--paper-line) 0 1px, transparent 1px 7px), repeating-linear-gradient(65deg, var(--paper-line) 0 1px, transparent 1px 7px);
+    --bar-lines: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2264%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b3a66%22%20d%3D%22M0%204Q20%20-1%2040%204T80%204T120%204T160%204M0%204Q20%209%2040%204T80%204T120%204T160%204M0%2012Q20%207%2040%2012T80%2012T120%2012T160%2012M0%2012Q20%2017%2040%2012T80%2012T120%2012T160%2012M0%2020Q20%2015%2040%2020T80%2020T120%2020T160%2020M0%2020Q20%2025%2040%2020T80%2020T120%2020T160%2020M0%2028Q20%2023%2040%2028T80%2028T120%2028T160%2028M0%2028Q20%2033%2040%2028T80%2028T120%2028T160%2028M0%2036Q20%2031%2040%2036T80%2036T120%2036T160%2036M0%2036Q20%2041%2040%2036T80%2036T120%2036T160%2036M0%2044Q20%2039%2040%2044T80%2044T120%2044T160%2044M0%2044Q20%2049%2040%2044T80%2044T120%2044T160%2044M0%2052Q20%2047%2040%2052T80%2052T120%2052T160%2052M0%2052Q20%2057%2040%2052T80%2052T120%2052T160%2052M0%2060Q20%2055%2040%2060T80%2060T120%2060T160%2060M0%2060Q20%2065%2040%2060T80%2060T120%2060T160%2060%22%2F%3E%3C%2Fsvg%3E");
+    --select-chevron: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230f2747%22%20stroke-width%3D%222.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
+    --shadow-raised: 0 10px 28px -8px rgba(15, 39, 71, 0.34);
+
+    --duration-micro: 80ms;
+    --duration-quick: 150ms;
+    --duration-fast: 250ms;
+    --duration-medium: 350ms;
+    --duration-slow: 400ms;
+    --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+
+    --check-opacity-dur: 500ms;
+    --check-rotate-dur: 500ms;
+    --check-rotate-from: 80deg;
+    --check-bob-dur: 500ms;
+    --check-y-amount: 12px;
+    --check-blur-dur: 500ms;
+    --check-blur-from: 8px;
+    --check-path-dur: 500ms;
+    --check-path-delay: 80ms;
+    --check-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --check-ease-opacity: cubic-bezier(0.22, 1, 0.36, 1);
+    --check-ease-rotate: cubic-bezier(0.22, 1, 0.36, 1);
+    --check-ease-bob: cubic-bezier(0.34, 1.35, 0.64, 1);
+    --check-ease-path: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 15px;
+  }
+  body {
+    font-family: var(--font-ui);
+    color: var(--text);
+    line-height: 1.45;
+    background-color: var(--paper);
+    background-image: var(--paper-hatch);
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
+  p { text-wrap: pretty; }
+  img { display: block; }
+
+  ::selection { background: var(--ink); color: #ffffff; }
+  input { caret-color: var(--ink); }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  input[type="checkbox"] { accent-color: var(--ink); }
+
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+  .icon { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .fine-strip { flex-shrink: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, var(--strip-light) 1px 4px); }
+
+  .brand-seal { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 42px; height: 42px; background: #ffffff; border-radius: 50%; }
+  .brand-seal img { width: 36px; height: auto; }
+  .brand-text strong { display: block; font-size: 18px; font-weight: 800; line-height: 1.15; color: #ffffff; }
+  .brand-text small { display: block; font-size: 12.5px; font-weight: 500; line-height: 1.25; color: var(--on-ink-soft); }
+
+  .spin, .is-refreshing .icon { animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .t-success-check {
+    display: inline-block;
+    transform-origin: center;
+    opacity: 0;
+    will-change: transform, opacity, filter;
+  }
+  .t-success-check svg { display: block; overflow: visible; }
+  .t-success-check svg path {
+    stroke-dasharray: 36;
+    stroke-dashoffset: 36;
+  }
+  .t-success-check[data-state="in"] {
+    animation:
+      t-check-fade   var(--check-opacity-dur) var(--check-ease-opacity) forwards,
+      t-check-rotate var(--check-rotate-dur)  var(--check-ease-rotate)  forwards,
+      t-check-blur   var(--check-blur-dur)    var(--check-ease-out)     forwards,
+      t-check-bob    var(--check-bob-dur)     var(--check-ease-bob)     forwards;
+  }
+  .t-success-check[data-state="in"] svg path {
+    animation: t-check-draw var(--check-path-dur) var(--check-ease-path) var(--check-path-delay, 0ms) forwards;
+  }
+  @keyframes t-check-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes t-check-rotate {
+    from { transform: rotate(var(--check-rotate-from)); }
+    to   { transform: rotate(0deg); }
+  }
+  @keyframes t-check-blur {
+    from { filter: blur(var(--check-blur-from)); }
+    to   { filter: blur(0); }
+  }
+  @keyframes t-check-bob {
+    from { translate: 0 var(--check-y-amount); }
+    to   { translate: 0 0; }
+  }
+  @keyframes t-check-draw { to { stroke-dashoffset: 0; } }
+
+  @media (max-width: 760px) {
+    html { font-size: 16px; }
+    .fine-strip { height: 8px; }
+    .brand-seal { width: 38px; height: 38px; }
+    .brand-seal img { width: 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .spin, .is-refreshing .icon { animation-duration: 0.9s !important; animation-iteration-count: infinite !important; }
+    .t-success-check { animation: none !important; opacity: 1; }
+    .t-success-check svg path { animation: none !important; stroke-dashoffset: 0 !important; }
+  }
+</style>
+
+  <style>
+    body { min-height: 100vh; min-height: 100dvh; }
+    .wait-bar { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 8px 16px; background-color: var(--ink); background-image: var(--bar-lines); }
+    .wait-page { display: flex; justify-content: center; padding: 48px 16px; }
+    .wait-sheet { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 420px; padding: 32px 24px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-surface); text-align: center; }
+    .wait-sheet .icon { width: 30px; height: 30px; color: var(--ink); }
+    .wait-sheet p { font-weight: 600; color: var(--ink); text-wrap: pretty; }
+    .wait-sheet.is-stopped .icon { display: none; }
+    .wait-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: var(--radius-control); background: var(--ink); color: #ffffff; font-weight: 700; text-decoration: none; transition: background-color var(--duration-quick) var(--ease-smooth-out); }
+    .wait-link { border: none; font: inherit; font-weight: 700; cursor: pointer; }
+    .wait-link:hover { background: var(--ink-raised); }
+    .wait-account { font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; }
+  </style>
+<script>
+  if (window.top !== window.self) {
+    document.documentElement.style.display = 'none';
+    window.top.location.replace(window.location.href);
+  }
+</script>
+<script>
+  (() => {
+    const API_URL = "https://script.google.com/macros/s/AKfycbyX2bhIOviFAZ3jpqFYmYDAjG1rjmjXvXj7Q2vcoFy3poZ6DtSyiaWBj3GkxIcEoa_Asw/exec";
+
+    async function callApi(fn, args) {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ fn, args })
+      });
+      const reply = await response.json();
+      if (!reply.ok) throw new Error(reply.message);
+      return reply.result;
+    }
+
+    function makeRunner(onSuccess, onFailure) {
+      return new Proxy({}, {
+        get(_, name) {
+          if (name === 'withSuccessHandler') return (handler) => makeRunner(handler, onFailure);
+          if (name === 'withFailureHandler') return (handler) => makeRunner(onSuccess, handler);
+          return (...args) => {
+            callApi(name, args).then(onSuccess).catch((err) => {
+              if (onFailure) onFailure(err);
+            });
+          };
+        }
+      });
+    }
+
+    window.IdApi = { call: callApi };
+    window.__partVersion = "57c3e0c675d5";
+    window.google = { script: { run: makeRunner() } };
+  })();
+</script>
+</head>
+<body>
+  <header class="wait-bar">
+    <span class="brand-text"><strong>ID Generator</strong><small>PSA Camarines Norte</small></span>
+  </header>
+  <div class="fine-strip" aria-hidden="true"></div>
+  <main class="wait-page">
+    <div class="wait-sheet" id="openStatus" role="status">
+      <svg class="icon spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
+      <p id="openMessage">Opening the page...</p>
+      <span class="wait-account" id="openAccount" hidden></span>
+      <button class="wait-link" id="openButton" type="button" hidden></button>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const SESSION_KEY = 'idGeneratorSession';
+      const $ = (id) => document.getElementById(id);
+      const params = new URLSearchParams(location.search);
+      const name = params.get('page') || '';
+
+      function callServer(fn, ...args) {
+        if (window.IdApi) return window.IdApi.call(fn, args);
+        return new Promise((resolve, reject) => {
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args);
+        });
+      }
+
+      function readSession() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+          return saved && saved.token && saved.expiresAt > Date.now() ? saved : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function goToSignIn() {
+        try {
+          localStorage.removeItem(SESSION_KEY);
+        } catch (err) {
+        }
+        params.delete('page');
+        params.set('next', name);
+        location.replace(`./?${params}`);
+      }
+
+      function stop(message, account, label, action) {
+        $('openStatus').classList.add('is-stopped');
+        $('openMessage').textContent = message;
+        $('openAccount').textContent = account;
+        $('openAccount').hidden = !account;
+        $('openButton').textContent = label;
+        $('openButton').hidden = false;
+        $('openButton').addEventListener('click', action);
+      }
+
+      function becomePage(html) {
+        document.open();
+        document.write(html);
+        document.close();
+        const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
+
+      async function openPage() {
+        if (!/^[a-z]{1,20}$/.test(name)) {
+          stop('There is no such page.', '', 'Open the ID Generator', () => location.assign('./'));
+          return;
+        }
+        const session = readSession();
+        if (!session) {
+          goToSignIn();
+          return;
+        }
+        try {
+          const response = await callServer('getPage', session.token, name);
+          if (response && response.success) becomePage(response.html);
+          else if (response && response.authRequired) goToSignIn();
+          else if (response && response.noAccess) stop(response.message, `Signed in as ${session.email}`, 'Use another account', goToSignIn);
+          else stop((response && response.message) || 'The page could not be opened.', '', 'Try again', () => location.reload());
+        } catch (err) {
+          stop('The page could not be opened. Check the internet connection, then try again.', '', 'Try again', () => location.reload());
+        }
+      }
+
+      openPage();
+    })();
+  </script>
+</body>
+</html>
