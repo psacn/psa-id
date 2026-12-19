@@ -535,7 +535,7 @@
     }
 
     window.IdApi = { call: callApi };
-    window.__partVersion = "57c3e0c675d5";
+    window.__partVersion = "7b9cd9280fe2";
     window.google = { script: { run: makeRunner() } };
   })();
 </script>
@@ -808,6 +808,14 @@
         .withSuccessHandler(resolve)
         .withFailureHandler(reject)[functionName](...args);
     });
+  }
+
+  function withTimeLimit(call, ms) {
+    let timer = null;
+    const limit = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('The server took too long.')), ms);
+    });
+    return Promise.race([call, limit]).finally(() => clearTimeout(timer));
   }
 
   function isoToDisplayDate(iso) {
@@ -1701,6 +1709,7 @@
     const RANDOM_SPREAD_MS = 1500;
     const CHECKS_PER_TAB_READ = 5;
     const LONGEST_WAIT_MS = 600000;
+    const CHECK_LIMIT_MS = 40000;
 
     let photoDataUrl = null;
     let issuedIdNumber = '';
@@ -1902,7 +1911,7 @@
         await wait(delay + Math.random() * RANDOM_SPREAD_MS);
         delay = Math.min(delay * CHECK_GROWTH, CHECK_LONGEST_MS);
         try {
-          let response = await callServer('checkSubmission', id, check % CHECKS_PER_TAB_READ === 0, Session.token());
+          let response = await withTimeLimit(callServer('checkSubmission', id, check % CHECKS_PER_TAB_READ === 0, Session.token()), CHECK_LIMIT_MS);
           if (response.isMissing) response = await callServer('submitIdForm', Object.assign({}, payload, { isRetry: true }));
           if (!response.isWaiting && !response.canRetry) return response;
         } catch (err) {
@@ -2047,6 +2056,8 @@
     const PART_KEY = 'idGeneratorPart';
     const PART_NAME = 'staff';
     const ENDED = 'Session ended';
+    const PART_LIMIT_MS = 30000;
+    const PART_TRIES = 2;
     const PART_START = 'start';
     const nextPage = (new URLSearchParams(location.search).get('next') || '').replace(/[^a-z]/g, '').slice(0, 20);
 
@@ -2108,7 +2119,14 @@
     async function fetchPart() {
       const saved = readSavedPart();
       if (saved) return saved;
-      const response = await callServer('getPage', Session.token(), PART_NAME);
+      let response = null;
+      for (let attempt = 1; !response; attempt += 1) {
+        try {
+          response = await withTimeLimit(callServer('getPage', Session.token(), PART_NAME), PART_LIMIT_MS);
+        } catch (err) {
+          if (attempt >= PART_TRIES) throw err;
+        }
+      }
       if (response.authRequired) {
         Session.expire();
         throw new Error(ENDED);
